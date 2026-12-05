@@ -8,7 +8,7 @@ n <- 50
 k <- 0:n
 pmf_values <- dbinom(k, size = n, prob = p)
 
-# A soma deve ser e é igual a 1)
+# A soma deve ser e é igual a 1
 sum(pmf_values)
 
 # QUESTÃO 1 - ITEM 4 # CARMEN
