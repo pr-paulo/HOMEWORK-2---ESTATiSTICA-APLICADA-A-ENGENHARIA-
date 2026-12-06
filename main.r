@@ -11,6 +11,36 @@ pmf_values <- dbinom(k, size = n, prob = p)
 # A soma deve ser e é igual a 1
 sum(pmf_values)
 
+# QUESTÃO 1 - ITEM 2 # PAULO
+cdf_values <- pbinom(k, size = n, prob = p)
+
+# Gráfico PMF
+plot(k, pmf_values,
+     type = "h",
+     lwd = 2,
+     col = "blue",
+     main = "PMF de X ~ Binomial(50, 0.455)",
+     xlab = "k",
+     ylab = "Probabilidade P(X = k)",
+     ylim = c(0, max(pmf_values) * 1.1))
+points(k, pmf_values, pch = 16, col = "blue", cex = 0.8)
+grid(col = "gray", lty = "dotted")
+
+# Gráfico CDF
+cdf_step <- stepfun(k, c(0, cdf_values))
+plot(cdf_step,
+     verticals = FALSE,
+     do.points = TRUE,
+     pch = 16,
+     cex = 0.7,
+     lwd = 2,
+     col = "red",
+     main = "CDF de X ~ Binomial(50, 0.455)",
+     xlab = "k",
+     ylab = "Probabilidade Acumulada P(X <= k)",
+     xlim = c(0, n))
+grid(col = "gray", lty = "dotted")
+
 # QUESTÃO 1 - ITEM 4 # CARMEN
 # ITEM A
 sum(dbinom(20:50, size = 50, prob = 0.455)) # 0.821755
