@@ -41,6 +41,15 @@ plot(cdf_step,
      xlim = c(0, n))
 grid(col = "gray", lty = "dotted")
 
+# QUESTÃO 1 - ITEM 3 # PAULO
+valor_esperado <- n * p
+variancia <- n * p * (1 - p)
+desvio_padrao <- sqrt(variancia)
+
+valor_esperado 
+variancia      
+desvio_padrao  
+
 # QUESTÃO 1 - ITEM 4 # CARMEN
 # ITEM A
 sum(dbinom(20:50, size = 50, prob = 0.455)) # 0.821755
