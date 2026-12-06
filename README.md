@@ -8,8 +8,8 @@ ESTATÍSTICA APLICADA A ENGENHARIA: HOMEWORK 2
 
 Questão 1
   Item 1 - OK
-  Item 2 - 
-  Item 3 -
+  Item 2 - OK
+  Item 3 - OK
   Item 4 - OK
 
 Questão 2
