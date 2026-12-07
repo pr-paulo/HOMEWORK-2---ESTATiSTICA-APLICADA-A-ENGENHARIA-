@@ -121,7 +121,7 @@ legend("topright", bty = "n", legend = c("Binomial simulada", "PMF Poisson"),
        pch = c(NA, 19), col = c(NA, "red"))
 dev.off()
 
-# QUESTÃO 4 - ITEM 1 # PAULO
+# QUESTÃO 3 - ITEM 1 # PAULO
 n_T <- round(100 * m)
 
 gerar_temperaturas <- function(n_T){
@@ -139,3 +139,7 @@ gerar_temperaturas <- function(n_T){
   
   return(T_cpu)
 }
+
+# QUESTÃO 3 - ITEM 2 # JEFTER
+temp_bm <- gerar_temperaturas(n_T)            # Box-Muller (funcao da Q3.1)
+temp_r  <- rnorm(n_T, mean = 62, sd = 3.5)    # gerador nativo do R
