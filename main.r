@@ -60,6 +60,25 @@ sum(dbinom(31:42, size = 50, prob = 0.455)) # 0.01395051
 # ITEM C
 dbinom(31,50,0.455) # 0.00746183
 
+# QUESTÃO 1 - ITEM 5 # JEFTER
+amostra <- rbinom(n, size = 1, prob = p)   # 50 Bernoullis i.i.d.
+k_obs <- sum(amostra)
+p_hat <- k_obs / n                         # MLE analitico
+minuslogL <- function(prob, x) -sum(dbinom(x, size = 1, prob = prob, log = TRUE))
+p_hat_opt <- optimize(minuslogL, interval = c(0, 1), x = amostra)$minimum
+ep <- sqrt(p * (1 - p) / n)
+
+png("loglik_q15.png", width = 1600, height = 1000, res = 200)
+grade <- seq(0.01, 0.99, by = 0.001)
+plot(grade, sapply(grade, function(pp) -minuslogL(pp, amostra)), type = "l", lwd = 2,
+     col = "navy", xlab = "p", ylab = "log-verossimilhanca",
+     main = "Log-verossimilhanca da amostra de 50 Bernoullis")
+abline(v = p_hat, col = "red", lwd = 2, lty = 2)
+abline(v = p, col = "darkgreen", lwd = 2, lty = 3)
+legend("bottomright", bty = "n", lwd = 2, lty = c(2, 3), col = c("red", "darkgreen"),
+       legend = c(sprintf("MLE = %.3f", p_hat), sprintf("p teorico = %.3f", p)))
+dev.off()
+
 # QUESTÃO 2 - ITEM 1 # PAULO
 m <- valor_esperado  
 c <- desvio_padrao   
@@ -84,6 +103,23 @@ ey_exata
 vary_exata
 ey_poisson
 vary_poisson
+
+# QUESTÃO 2 - ITEM 3 # JEFTER
+Y <- rbinom(10000, size = N, prob = p_alerta)   # 10 000 dias, Binomial exata
+ks <- 0:max(Y)
+freq <- as.numeric(table(factor(Y, levels = ks))) / 10000
+pmf <- dpois(ks, lambda)
+
+png("simulacao_q23.png", width = 1600, height = 1000, res = 200)
+x_b <- barplot(freq, names.arg = ks, col = "lightsteelblue", border = "white",
+               ylim = c(0, 1.15 * max(freq, pmf)), xlab = "Numero diario de alertas (k)",
+               ylab = "Frequencia relativa / P(Y = k)",
+               main = "10 000 dias simulados: Binomial exata vs. Poisson")
+points(x_b, pmf, pch = 19, col = "red"); lines(x_b, pmf, col = "red", lty = 2)
+legend("topright", bty = "n", legend = c("Binomial simulada", "PMF Poisson"),
+       fill = c("lightsteelblue", NA), border = c("white", NA),
+       pch = c(NA, 19), col = c(NA, "red"))
+dev.off()
 
 # QUESTÃO 4 - ITEM 1 # PAULO
 n_T <- round(100 * m)
