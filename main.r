@@ -71,3 +71,16 @@ lambda <- N * p_alerta
 N        
 p_alerta 
 lambda   
+
+# QUESTÃO 2 - ITEM 2 # PAULO
+
+ey_exata <- N * p_alerta
+vary_exata <- N * p_alerta * (1 - p_alerta)
+
+ey_poisson <- lambda
+vary_poisson <- lambda
+
+ey_exata
+vary_exata
+ey_poisson
+vary_poisson
