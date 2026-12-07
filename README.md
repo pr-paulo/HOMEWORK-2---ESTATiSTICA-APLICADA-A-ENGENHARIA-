@@ -7,25 +7,47 @@ ESTATÍSTICA APLICADA A ENGENHARIA: HOMEWORK 2
 | **Jefter** | • **Q1:** Item 5 (a, b, c, d)<br>• **Q2:** Item 3<br>• **Q3:** Item 2<br>• **Q4:** Itens 1, 2 e 3 | • Estimação de Parâmetros (MLE)<br>• Discreta (Simulação Binomial/Poisson)<br>• Regressão Linear (OLS) | • **Teórico:** Derivação algébrica da função de verossimilhança e do estimador MLE.<br>• **R:** Amostragem Bernoulli, simulação de 10.000 dias (Q2) e ajuste do modelo linear OLS + gráficos (Q4). |
 
 Questão 1
+
   Item 1 - OK
+  
   Item 2 - OK
+  
   Item 3 - OK
+  
   Item 4 - OK
+  
   Item 5 - OK
+  
 
 Questão 2
+
   Item 1 - OK
+  
   Item 2 - OK
+  
   Item 3 - OK
+  
 
 Questão 3
+
+
   Item 1 - OK
+  
   Item 2 - OK
+  
   Item 3 - OK
+  
   Item 4 - 
 
+  
 Questão 4
+
+
   Item 1 - OK
+  
   Item 2 - OK
+  
   Item 3 - OK
+  
   Item 4 - OK
+  
