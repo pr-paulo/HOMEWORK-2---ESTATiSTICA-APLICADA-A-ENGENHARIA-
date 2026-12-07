@@ -71,16 +71,19 @@ minuslogL <- function(prob, x) -sum(dbinom(x, size = 1, prob = prob, log = TRUE)
 p_hat_opt <- optimize(minuslogL, interval = c(0, 1), x = amostra)$minimum
 ep <- sqrt(p * (1 - p) / n)
 
+graf_q15 <- function() {
+  grade <- seq(0.01, 0.99, by = 0.001)
+  plot(grade, sapply(grade, function(pp) -minuslogL(pp, amostra)), type = "l", lwd = 2,
+       col = "navy", xlab = "p", ylab = "log-verossimilhanca",
+       main = "Log-verossimilhanca da amostra de 50 Bernoullis")
+  abline(v = p_hat, col = "red", lwd = 2, lty = 2)
+  abline(v = p, col = "darkgreen", lwd = 2, lty = 3)
+  legend("bottomright", bty = "n", lwd = 2, lty = c(2, 3), col = c("red", "darkgreen"),
+         legend = c(sprintf("MLE = %.3f", p_hat), sprintf("p teorico = %.3f", p)))
+}
+graf_q15()                                 # para exibir
 png("loglik_q15.png", width = 1600, height = 1000, res = 200)
-grade <- seq(0.01, 0.99, by = 0.001)
-plot(grade, sapply(grade, function(pp) -minuslogL(pp, amostra)), type = "l", lwd = 2,
-     col = "navy", xlab = "p", ylab = "log-verossimilhanca",
-     main = "Log-verossimilhanca da amostra de 50 Bernoullis")
-abline(v = p_hat, col = "red", lwd = 2, lty = 2)
-abline(v = p, col = "darkgreen", lwd = 2, lty = 3)
-legend("bottomright", bty = "n", lwd = 2, lty = c(2, 3), col = c("red", "darkgreen"),
-       legend = c(sprintf("MLE = %.3f", p_hat), sprintf("p teorico = %.3f", p)))
-dev.off()
+graf_q15(); dev.off()                      # para salvar
 
 # QUESTÃO 2 - ITEM 1 # PAULO
 m <- valor_esperado  
