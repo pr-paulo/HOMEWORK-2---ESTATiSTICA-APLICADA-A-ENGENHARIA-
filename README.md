@@ -28,7 +28,7 @@ ESTATÍSTICA APLICADA A ENGENHARIA: HOMEWORK 2
   - [x] Item 1
   - [x] Item 2
   - [x] Item 3
-  - [ ] Item 4
+  - [x] Item 4
 
 - **Questão 4**
   - [x] Parágrafo Introdutório -  Jefter
