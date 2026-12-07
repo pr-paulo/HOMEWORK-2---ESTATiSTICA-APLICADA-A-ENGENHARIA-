@@ -190,12 +190,18 @@ T <- gerar_temperaturas(100)                  # por favor, padronizamos TRUE por
 r_xt <- cor(X, T)
 modelo <- lm(T ~ X)
 
+graf_disp <- function() {
+  plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
+       ylab = "T (graus C)", main = "Dispersao de T em funcao de X (n = 100)")
+}
+graf_reg <- function() {
+  plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
+       ylab = "T (graus C)", main = "Reta de regressao (OLS)")
+  abline(modelo, col = "red", lwd = 2)
+}
+graf_disp()
 png("dispersao_q4.png", width = 1600, height = 1000, res = 200)
-plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
-     ylab = "T (graus C)", main = "Dispersao de T em funcao de X (n = 100)")
-dev.off()
+graf_disp(); dev.off()
+graf_reg()
 png("regressao_q4.png", width = 1600, height = 1000, res = 200)
-plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
-     ylab = "T (graus C)", main = "Reta de regressao (OLS)")
-abline(modelo, col = "red", lwd = 2)
-dev.off()
+graf_reg(); dev.off()
