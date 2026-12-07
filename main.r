@@ -84,3 +84,22 @@ ey_exata
 vary_exata
 ey_poisson
 vary_poisson
+
+# QUESTÃO 4 - ITEM 1 # PAULO
+n_T <- round(100 * m)
+
+gerar_temperaturas <- function(n_T){
+  metade <- ceiling(n_T/2)
+  
+  U1 <- runif(metade, min = 0, max = 1)
+  U2 <- runif(metade, min = 0, max = 1)
+  
+  Z1 <- sqrt(-2 * log(U1)) * cos(2 * pi * U2)
+  Z2 <- sqrt(-2 * log(U1)) * sin(2 * pi * U2)
+  
+  Z <- c(Z1, Z2)[1:n_T]
+  
+  T_cpu <- 62 + 3.5 * Z
+  
+  return(T_cpu)
+}
