@@ -149,3 +149,19 @@ temp_r  <- rnorm(n_T, mean = 62, sd = 3.5)    # gerador nativo do R
 
 # QUESTÃO 3 - ITEM 3 # CARMEN
 1 - pbinom(22, 50, 0.455)           # r = 0.5265498
+
+# QUESTÃO 4 - ITENS 1, 2 E 3 # JEFTER
+X <- rbinom(100, size = n, prob = p)
+T <- gerar_temperaturas(100)                  # por favor, padronizamos TRUE por extenso no resto do script
+r_xt <- cor(X, T)
+modelo <- lm(T ~ X)
+
+png("dispersao_q4.png", width = 1600, height = 1000, res = 200)
+plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
+     ylab = "T (graus C)", main = "Dispersao de T em funcao de X (n = 100)")
+dev.off()
+png("regressao_q4.png", width = 1600, height = 1000, res = 200)
+plot(X, T, pch = 19, col = rgb(0, 0, 0.6, 0.6), xlab = "X (requisicoes)",
+     ylab = "T (graus C)", main = "Reta de regressao (OLS)")
+abline(modelo, col = "red", lwd = 2)
+dev.off()
