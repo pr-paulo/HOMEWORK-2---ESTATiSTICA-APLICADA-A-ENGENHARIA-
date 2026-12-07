@@ -1,5 +1,8 @@
 # CÓDIGO EM R POR ITEM
 
+# SEMENTE UNICA
+set.seed(120826)
+
 # QUESTÃO 1 - ITEM 1 # CARMEN
 M <- 582281
 p <- 0.05 + (M %% 100) / 200  
