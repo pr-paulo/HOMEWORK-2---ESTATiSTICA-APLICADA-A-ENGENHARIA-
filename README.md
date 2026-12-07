@@ -36,3 +36,6 @@ ESTATÍSTICA APLICADA A ENGENHARIA: HOMEWORK 2
   - [x] Item 2
   - [x] Item 3
   - [x] Item 4
+ 
+- **Link do Overleaf**
+https://www.overleaf.com/project/6af75b698634c9defdcb4bc3/share#d6f773db85c9baceb6ed8dfd39211df15efeff7ada0ae4ec
