@@ -111,7 +111,7 @@ ey_poisson
 vary_poisson
 
 # QUESTÃO 2 - ITEM 3 # JEFTER
-Y <- rbinom(10000, size = N, prob = p_alerta)   # 10 000 dias, Binomial exata
+Y <- rbinom(10000, size = N, prob = p_alerta)   # 10 000 dias, Binomial
 ks <- 0:max(Y)
 freq <- as.numeric(table(factor(Y, levels = ks))) / 10000
 pmf <- dpois(ks, lambda)
