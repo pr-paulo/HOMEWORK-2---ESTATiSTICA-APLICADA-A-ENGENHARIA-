@@ -11,12 +11,12 @@ Questão 1
   Item 2 - OK
   Item 3 - OK
   Item 4 - OK
-  Item 5 - OK - 12:40 falta imagem - OK
+  Item 5 - OK
 
 Questão 2
   Item 1 - OK
   Item 2 - OK
-  Item 3 - OK - 12:40 falta imagem - OK
+  Item 3 - OK
 
 Questão 3
   Item 1 - OK
