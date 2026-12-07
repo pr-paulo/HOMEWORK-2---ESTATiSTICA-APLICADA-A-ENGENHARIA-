@@ -148,8 +148,36 @@ temp_bm <- gerar_temperaturas(n_T)            # Box-Muller (funcao da Q3.1)
 temp_r  <- rnorm(n_T, mean = 62, sd = 3.5)    # gerador nativo do R
 
 # QUESTÃO 3 - ITEM 3 # CARMEN
-1 - pbinom(22, 50, 0.455)           # r = 0.5265498
+r <- 1 - pbinom(22, 50, 0.455)
+T_crit <- qnorm(1 - r, mean = 62, sd = 3.5)
 
+# Probabilidades teóricas
+p_teo_gt_68 <- 1 - pnorm(68, mean = 62, sd = 3.5)
+p_teo_60_65 <- pnorm(65, mean = 62, sd = 3.5) - pnorm(60, mean = 62, sd = 3.5)
+
+# Subitens (a) a (e)
+analisar_temp <- function(v) {
+  c(
+    a_media       = mean(v),
+    b_desvio_pad  = sd(v),
+    c_minimo      = min(v),
+    c_maximo      = max(v),
+    d_emp_gt_68   = mean(v > 68),
+    d_emp_60_65   = mean(v > 60 & v < 65),
+    e_emp_gt_crit = mean(v > T_crit)
+  )
+}
+
+# Exibição dos resultados
+cat("T_crit =", T_crit, "\n")
+cat("P_teo(T > 68) =", p_teo_gt_68, "\n")
+cat("P_teo(60 < T < 65) =", p_teo_60_65, "\n\n")
+
+rbind(
+  Box_Muller = analisar_temp(temp_bm),
+  R_nativo   = analisar_temp(temp_r)
+)
+     
 # QUESTÃO 4 - ITENS 1, 2 E 3 # JEFTER
 X <- rbinom(100, size = n, prob = p)
 T <- gerar_temperaturas(100)                  # por favor, padronizamos TRUE por extenso no resto do script
