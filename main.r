@@ -120,7 +120,7 @@ graf_q23 <- function() {
   x_b <- barplot(freq, names.arg = ks, col = "lightsteelblue", border = "white",
                  ylim = c(0, 1.15 * max(freq, pmf)), xlab = "Numero diario de alertas (k)",
                  ylab = "Frequencia relativa / P(Y = k)",
-                 main = "10 000 dias simulados: Binomial exata vs. Poisson")
+                 main = "10 000 dias simulados: Binomial vs. Poisson")
   points(x_b, pmf, pch = 19, col = "red"); lines(x_b, pmf, col = "red", lty = 2)
   legend("topright", bty = "n", legend = c("Binomial simulada", "PMF Poisson"),
          fill = c("lightsteelblue", NA), border = c("white", NA),
