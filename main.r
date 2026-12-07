@@ -205,3 +205,14 @@ graf_disp(); dev.off()
 graf_reg()
 png("regressao_q4.png", width = 1600, height = 1000, res = 200)
 graf_reg(); dev.off()                       # caso esse grafico nao seja impresso no terminal, o motivo pode ser o limite de graficos gerados pelo compilador
+
+
+# QUESTÃO 4 - ITEM 4 # CARMEN
+
+cat("Correlacao r_XT =", r_xt, "\n")
+cat("Coeficientes (beta_0 e beta_1):\n")
+print(coef(modelo))
+cat("\nResumo completo da regressao:\n")
+print(summary(modelo))
+cat("\nIntervalo de confianca (95%) dos coeficientes:\n")
+print(confint(modelo))
