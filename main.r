@@ -186,7 +186,7 @@ rbind(
      
 # QUESTÃO 4 - ITENS 1, 2 E 3 # JEFTER
 X <- rbinom(100, size = n, prob = p)
-T <- gerar_temperaturas(100)                  # por favor, padronizamos TRUE por extenso no resto do script
+T <- gerar_temperaturas(100)                  # padronizamos TRUE por extenso no resto do script
 r_xt <- cor(X, T)
 modelo <- lm(T ~ X)
 
@@ -204,4 +204,4 @@ png("dispersao_q4.png", width = 1600, height = 1000, res = 200)
 graf_disp(); dev.off()
 graf_reg()
 png("regressao_q4.png", width = 1600, height = 1000, res = 200)
-graf_reg(); dev.off()
+graf_reg(); dev.off()                       # caso esse grafico nao seja impresso no terminal, o motivo pode ser o limite de graficos gerados pelo compilador
