@@ -59,3 +59,15 @@ sum(dbinom(31:42, size = 50, prob = 0.455)) # 0.01395051
 
 # ITEM C
 dbinom(31,50,0.455) # 0.00746183
+
+# QUESTÃO 2 - ITEM 1 # PAULO
+m <- valor_esperado  
+c <- desvio_padrao   
+
+N <- round(m * 10^6)
+p_alerta <- c / N
+lambda <- N * p_alerta 
+
+N        
+p_alerta 
+lambda   
