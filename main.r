@@ -146,3 +146,6 @@ gerar_temperaturas <- function(n_T){
 # QUESTÃO 3 - ITEM 2 # JEFTER
 temp_bm <- gerar_temperaturas(n_T)            # Box-Muller (funcao da Q3.1)
 temp_r  <- rnorm(n_T, mean = 62, sd = 3.5)    # gerador nativo do R
+
+# QUESTÃO 3 - ITEM 3 # CARMEN
+1 - pbinom(22, 50, 0.455)           # r = 0.5265498
