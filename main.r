@@ -183,7 +183,30 @@ rbind(
   Box_Muller = analisar_temp(temp_bm),
   R_nativo   = analisar_temp(temp_r)
 )
-     
+
+# QUESTÃO 3 - ITEM 4 # PAULO
+
+# Histograma Box-Muller:
+hist(temp_bm,
+     freq = FALSE,
+     col = "lightblue",
+     main = "Temperaturas Simuladas (Box-Muller)",
+     xlab = "Temperatura da CPU (°C)",
+     ylab = "Densidade")
+
+curve(dnorm(x, mean = 62, sd = 3.5), add = TRUE, col = "red", lwd = 2)
+
+
+# Histograma R Nativo:
+hist(temp_r,
+     freq = FALSE,
+     col = "lightgray",
+     main = "Temperaturas Simuladas (rnorm)",
+     xlab = "Temperatura da CPU (°C)",
+     ylab = "Densidade")
+
+curve(dnorm(x, mean = 62, sd = 3.5), add = TRUE, col = "red", lwd = 2)
+
 # QUESTÃO 4 - ITENS 1, 2 E 3 # JEFTER
 X <- rbinom(100, size = n, prob = p)
 T <- gerar_temperaturas(100)                  # padronizamos TRUE por extenso no resto do script
